@@ -4,9 +4,12 @@ interface ProjectCardProps {
   title: string;
   description: React.ReactNode;
   imageUrl: string;
-  githubUrl: string;
-  siteUrl?: string;
   technologies?: string[];
+  className?: string;
+  isDragging?: boolean;
+  noteClassName?: string;
+  pinClassName?: string;
+  onPointerDown?: (event: React.PointerEvent<HTMLDivElement>) => void;
 }
 
 const techColors: { [key: string]: string } = {
@@ -29,19 +32,30 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   title,
   description,
   imageUrl,
-  githubUrl,
-  siteUrl,
   technologies = [],
+  className = "",
+  isDragging = false,
+  noteClassName = "",
+  pinClassName = "",
+  onPointerDown,
 }) => {
   return (
-    <div className="bg-gray-800 text-white rounded-xl p-6 flex flex-col md:flex-row gap-4 shadow-lg">
+    <div
+      data-project-card="true"
+      data-dragging={isDragging ? "true" : "false"}
+      className={`project-card-inner post-it-note relative cursor-pointer p-6 pt-10 text-[#3f3a2f] flex flex-col md:flex-row gap-4 border border-[#00000014] ${noteClassName} ${className}`}
+      onPointerDown={onPointerDown}
+    >
+      <div
+        className={`post-it-pin absolute left-1/2 top-3 h-5 w-5 -translate-x-1/2 rounded-full border border-black/10 ${pinClassName}`}
+      />
       <div className="flex-1 flex flex-col justify-between">
         {/* top part */}
         <div>
-          <h2 className="text-xl font-semibold flex items-center gap-2">
+          <h2 className="text-xl font-semibold leading-tight flex items-center gap-2">
             {title}
           </h2>
-          <p className="mt-2 mb-2 text-gray-300">{description}</p>
+          <p className="mt-3 mb-3 text-[#5f5a4f]">{description}</p>
 
           {technologies.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-4">
@@ -63,29 +77,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             <img
               src={imageUrl}
               alt={title}
-              className="rounded-xl object-cover w-full md:w-72"
+              className="object-cover w-full md:w-72 border border-black/10"
             />
-          </div>
-
-          <div className="mt-4 flex gap-2">
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded"
-            >
-              view GitHub
-            </a>
-            {siteUrl && (
-              <a
-                href={siteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded"
-              >
-                visit site
-              </a>
-            )}
           </div>
         </div>
       </div>

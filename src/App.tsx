@@ -1,11 +1,11 @@
 import React from "react";
 import Navbar from "./components/Navbar";
 import ProjectsSection from "./components/ProjectsSection";
-import TechSection from "./components/TechSection";
 import ContactsFooter from "./components/ContactsFooter";
 import Footer from "./components/Footer";
 import AboutMe from "./components/AboutMeSection";
 import MainPromo from "./components/MainPromo";
+import WorkSection from "./components/WorkSection";
 import me from "./assets/images/me.png";
 
 const App: React.FC = () => {
@@ -19,13 +19,13 @@ const App: React.FC = () => {
             title={"about me"}
             description={
               <div className="space-y-4">
-                <p>hi!</p>
+                <p>Hi!</p>
                 <p>
                   My name is Jennica and im a Computer Science student at NTNU
                   (Norwegian University of Science and Technology).
                 </p>
                 <p>
-                  I'm currently on the third year and am really interested in
+                  I'm currently in my fourth year and am really interested in
                   both the frontend and backend aspects of developing useful and
                   visually pleasing solutions.
                 </p>
@@ -40,10 +40,10 @@ const App: React.FC = () => {
             imageUrl={me}
           />
         </div>
-        <div id="projects">
-          <ProjectsSection />
+        <ProjectsSection />
+        <div id="work experience">
+          <WorkSection />
         </div>
-        <TechSection />
       </main>
       <div id="contact">
         <ContactsFooter />

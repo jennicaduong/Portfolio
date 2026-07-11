@@ -35,3 +35,56 @@ body {
   transform: translateY(20px);
   animation: fadeIn 0.5s ease forwards;
 }
+
+.project-card-inner {
+  transform-origin: center center;
+}
+
+.pinboard {
+  background: transparent;
+}
+
+.post-it-note {
+  border-radius: 0;
+}
+
+.about-airmail-frame {
+  border: 10px solid transparent;
+  border-image: repeating-linear-gradient(
+      45deg,
+      #d63232 0 14px,
+      #f8f2ec 14px 28px,
+      #274b31 28px 42px,
+      #f8f2ec 42px 56px
+    )
+    1;
+}
+
+.about-envelope {
+  background: #f6c8d2;
+  box-shadow: 0 14px 28px rgba(136, 82, 101, 0.22);
+}
+
+.about-envelope-body {
+  background: linear-gradient(180deg, #f4b6c5 0%, #e9a5b8 100%);
+}
+
+.about-envelope-flap {
+  background: linear-gradient(180deg, #f1b7c5 0%, #e29caf 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-stamp {
+  background: #0d7c58;
+  clip-path: polygon(
+    8% 0%,
+    92% 0%,
+    100% 8%,
+    100% 92%,
+    92% 100%,
+    8% 100%,
+    0% 92%,
+    0% 8%
+  );
+}

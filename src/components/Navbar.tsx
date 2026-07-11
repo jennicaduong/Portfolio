@@ -24,7 +24,7 @@ const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-[#FDF6EF] shadow-md z-50">
+    <header className="fixed top-0 left-0 right-0 bg-[#FDF6EF] z-50">
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
         {/* Logo */}
         <a href="/" className="flex items-center space-x-3">
@@ -33,7 +33,7 @@ const Navbar: React.FC = () => {
 
         {/* Desktop links */}
         <nav className="hidden md:flex space-x-6">
-          {["about", "projects", "contact"].map((id) => (
+          {["about", "projects", "work experience", "contact"].map((id) => (
             <a
               key={id}
               href={`#${id}`}
@@ -108,7 +108,7 @@ const Navbar: React.FC = () => {
         }`}
       >
         <nav className="flex flex-col px-4 py-4 space-y-3 text-center">
-          {["about", "projects"].map((id) => (
+          {["about", "projects", "work experience"].map((id) => (
             <a
               key={id}
               href={`#${id}`}
